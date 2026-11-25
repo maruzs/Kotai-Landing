@@ -54,6 +54,8 @@ La sección de ventanas presenta la calidad de los termopaneles certificados y c
 
 Vinculación con el medio muestra el encuentro con la comunidad mediante ocho fotografías y un video breve de los preparativos entregados en `Images/newContent3/`. Las fotografías se pueden ampliar y recorrer con teclado. Los archivos públicos están en `public/images/comunidad/` y `public/videos/encuentro-comunidad.mp4`. El video se reproduce a petición del visitante y no se precarga. La sección no inventa fecha, lugar ni identidad de los participantes.
 
+La sección también reúne dos fotografías y dos videos de la Junta de Vecinos Escritores de Chile entregados en `Images/newContent4/`. Las fotos tienen un visor independiente y los videos se reproducen con sus controles y audio original, sin precarga. Los accesos flotantes se ocultan cuando cualquiera de los videos de la sección está visible.
+
 Las ocho fotografías de `Images/newContent2/` aparecen en `/obras`, agrupadas en tres viviendas con sus vistas antes y después, incluida la vista lateral de la segunda. Las imágenes se muestran completas y pueden ampliarse; la portada destaca las tres transformaciones y enlaza a Obras. Los archivos publicados conservan los originales en `public/images/transformaciones/`. No se atribuyen ubicaciones ni características técnicas no indicadas con las fotos.
 
 ## Contador de visitas y despliegue

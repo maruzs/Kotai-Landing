@@ -14,20 +14,31 @@ const pictures: LightboxItem[] = [
   { id: 'recepcion', image: '/images/comunidad/bc3f6934-f320-4936-ae80-5063af08347e.jpeg', title: 'Preparación de la mesa', description: 'Un detalle de la recepción de la actividad.' },
 ];
 
+const escritoresPictures: LightboxItem[] = [
+  { id: 'escritores-1', image: '/images/comunidad/escritores-de-chile/reunion-1.jpeg', title: 'Junta de Vecinos Escritores de Chile: encuentro con la comunidad', description: 'Personas reunidas durante la actividad con la Junta de Vecinos Escritores de Chile.' },
+  { id: 'escritores-2', image: '/images/comunidad/escritores-de-chile/reunion-2.jpeg', title: 'Junta de Vecinos Escritores de Chile: conversación con vecinos', description: 'Otro momento de la reunión con la comunidad.' },
+];
+
 export const CommunitySection: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState(0);
+  const [escritoresOpen, setEscritoresOpen] = useState(false);
+  const [escritoresCurrent, setEscritoresCurrent] = useState(0);
   const [playerVisible, setPlayerVisible] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const observer = new IntersectionObserver(([entry]) => setPlayerVisible(entry.isIntersecting), { threshold: 0.25 });
-    observer.observe(video);
+    const videos = sectionRef.current?.querySelectorAll('video');
+    if (!videos?.length) return;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.intersectionRatio >= 0.25 ? visible.add(entry.target) : visible.delete(entry.target));
+      setPlayerVisible(visible.size > 0);
+    }, { threshold: 0.25 });
+    videos.forEach(video => observer.observe(video));
     return () => observer.disconnect();
   }, []);
-  const photoButton = (photo: LightboxItem, index: number) => (
-    <button key={photo.id} type="button" onClick={() => { setCurrent(index); setOpen(true); }}
+  const photoButton = (photo: LightboxItem, index: number, show: (index: number) => void = i => { setCurrent(i); setOpen(true); }) => (
+    <button key={photo.id} type="button" onClick={() => show(index)}
       aria-label={`Ampliar fotografía: ${photo.title}`}
       className="group relative block w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 text-left shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-kotai-800">
       <span className="block aspect-[4/3] overflow-hidden">
@@ -39,7 +50,7 @@ export const CommunitySection: React.FC = () => {
     </button>
   );
   return (
-    <section id="vinculacion" aria-labelledby="vinculacion-title" data-player-visible={playerVisible} className="py-16 sm:py-24 bg-white border-b border-zinc-200">
+    <section ref={sectionRef} id="vinculacion" aria-labelledby="vinculacion-title" data-player-visible={playerVisible} className="py-16 sm:py-24 bg-white border-b border-zinc-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 items-end mb-10">
           <div className="md:col-span-7">
@@ -48,9 +59,40 @@ export const CommunitySection: React.FC = () => {
             <p className="mt-4 text-lg leading-relaxed text-zinc-600">Creemos que mejorar los hogares también comienza por encontrarnos y escucharnos. En Kotai valoramos el diálogo con las juntas de vecinos, dirigentes y familias, porque cada comunidad conoce de cerca sus propias necesidades.</p>
           </div>
           <div className="md:col-span-5 border-l-4 border-kotai-800 pl-5 py-1">
-            <h3 className="text-xl font-bold text-zinc-900">Un encuentro para compartir</h3>
-            <p className="mt-2 text-base leading-relaxed text-zinc-600">Compartimos un espacio de conversación y cercanía con la comunidad. Estos momentos nos permiten fortalecer los vínculos y seguir avanzando juntos.</p>
+            <h3 className="text-xl font-bold text-zinc-900">Juntos con la comunidad</h3>
+            <p className="mt-2 text-base leading-relaxed text-zinc-600">Estos espacios de conversación y cercanía nos permiten fortalecer los vínculos y seguir avanzando juntos.</p>
           </div>
+        </div>
+
+        <article aria-labelledby="escritores-title" className="mb-14 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 sm:p-8">
+          <div className="max-w-3xl mb-6">
+            <p className="text-sm font-bold uppercase tracking-wider text-kotai-800">Vinculación con juntas de vecinos</p>
+            <h3 id="escritores-title" className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">Junta de Vecinos Escritores de Chile</h3>
+            <p className="mt-3 text-base sm:text-lg leading-relaxed text-zinc-600">Compartimos espacios de encuentro y conversación con la Junta de Vecinos Escritores de Chile. Estas fotografías y videos reflejan momentos de cercanía y participación junto a su comunidad.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {escritoresPictures.map((photo, index) => photoButton(photo, index, i => { setEscritoresCurrent(i); setEscritoresOpen(true); }))}
+          </div>
+          <h4 className="mt-8 text-xl font-bold text-zinc-900">Videos de la actividad</h4>
+          <p className="mt-2 text-sm text-zinc-600">Selecciona reproducir para ver cada video con su audio original.</p>
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[
+              { title: 'Un momento para compartir', src: '/videos/escritores-de-chile-encuentro.mp4', poster: '/images/comunidad/escritores-de-chile/video-encuentro.jpg' },
+              { title: 'Conversación con la comunidad', src: '/videos/escritores-de-chile-reunion.mp4', poster: '/images/comunidad/escritores-de-chile/video-reunion.jpg' },
+            ].map(video => <figure key={video.src}>
+              <div className="mx-auto max-w-sm overflow-hidden rounded-xl bg-zinc-950">
+                <video controls playsInline preload="none" poster={video.poster} aria-label={`${video.title}: Junta de Vecinos Escritores de Chile`} className="block w-full aspect-[9/16] max-h-[520px] object-contain">
+                  <source src={video.src} type="video/mp4" /> Tu navegador no puede reproducir este video.
+                </video>
+              </div>
+              <figcaption className="mt-3 text-center text-base font-semibold text-zinc-800">{video.title}</figcaption>
+            </figure>)}
+          </div>
+        </article>
+
+        <div className="mb-6">
+          <h3 className="text-2xl font-bold text-zinc-900">Un encuentro para compartir</h3>
+          <p className="mt-2 text-base text-zinc-600">Conoce otro espacio de conversación y cercanía con la comunidad.</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">{pictures.slice(0, 3).map((photo, index) => photoButton(photo, index))}</div>
         <details className="mt-8 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 sm:p-6">
@@ -59,7 +101,7 @@ export const CommunitySection: React.FC = () => {
           <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-5">{pictures.slice(3).map((photo, index) => photoButton(photo, index + 3))}</div>
           <div className="mt-6 max-w-sm">
             <h3 className="mb-3 text-base font-bold text-zinc-900">Video de los preparativos</h3>
-            <video ref={videoRef} controls playsInline preload="none" poster="/images/comunidad/1ecfa94c-5c1f-4bba-bbac-9be48865c322.jpeg" className="w-full max-h-[520px] rounded-xl bg-zinc-950 object-contain" aria-label="Video breve de la mesa preparada para el encuentro comunitario">
+            <video controls playsInline preload="none" poster="/images/comunidad/1ecfa94c-5c1f-4bba-bbac-9be48865c322.jpeg" className="w-full max-h-[520px] rounded-xl bg-zinc-950 object-contain" aria-label="Video breve de la mesa preparada para el encuentro comunitario">
               <source src="/videos/encuentro-comunidad.mp4" type="video/mp4" /> Tu navegador no puede reproducir este video.
             </video>
           </div>
@@ -67,6 +109,7 @@ export const CommunitySection: React.FC = () => {
         <a href="/#contacto" onClick={e => { e.preventDefault(); navigate('/#contacto'); }} className="mt-8 inline-flex min-h-12 items-center rounded-xl bg-kotai-800 hover:bg-kotai-900 px-6 py-3 text-base font-bold text-white transition-colors">Conversemos sobre tu comunidad</a>
       </div>
       <ImageLightboxModal isOpen={open} onClose={() => setOpen(false)} items={pictures} currentIndex={current} onNavigate={setCurrent} />
+      <ImageLightboxModal isOpen={escritoresOpen} onClose={() => setEscritoresOpen(false)} items={escritoresPictures} currentIndex={escritoresCurrent} onNavigate={setEscritoresCurrent} />
     </section>
   );
 };
