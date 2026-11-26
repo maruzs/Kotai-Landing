@@ -133,7 +133,7 @@ export const HoldingG5: React.FC = () => {
 
           {/* Bottom Holding Trust Strip */}
           <div className="text-center text-xs text-zinc-400 pt-4 border-t border-zinc-800/80">
-            Grupo Empresarial Alianza G5 · Sinergia técnica, comercial y constructiva en las Regiones de Ñuble y Biobío.
+            Grupo Empresarial Alianza G5 · Sinergia técnica, comercial y constructiva junto a las comunidades.
           </div>
         </div>
 

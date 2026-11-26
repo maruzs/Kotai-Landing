@@ -126,7 +126,7 @@ export const ContactSection: React.FC = () => {
                       {COMPANY_INFO.address}
                     </span>
                     <p className="text-xs sm:text-sm font-semibold text-kotai-800 mt-1">
-                      Cobertura en toda la Región de Ñuble y Región del Biobío
+                      Cobertura desde el Maule hasta Osorno
                     </p>
                     <p className="text-xs text-zinc-500 mt-0.5">Visitas a terreno y atención presencial a dirigentes y comités</p>
                   </div>
@@ -284,7 +284,7 @@ export const ContactSection: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label htmlFor="comuna" className="block text-sm font-bold uppercase tracking-wider text-zinc-700 mb-1.5">
-                        Comuna o Localidad (Ñuble y Biobío)
+                        Comuna o Localidad (del Maule a Osorno)
                       </label>
                       <input
                         id="comuna"

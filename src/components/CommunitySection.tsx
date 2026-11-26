@@ -19,11 +19,20 @@ const escritoresPictures: LightboxItem[] = [
   { id: 'escritores-2', image: '/images/comunidad/escritores-de-chile/reunion-2.jpeg', title: 'Junta de Vecinos Escritores de Chile: conversación con vecinos', description: 'Otro momento de la reunión con la comunidad.' },
 ];
 
+const comitePictures: LightboxItem[] = [
+  { id: 'comite-1', image: '/images/comunidad/comite-escritores-chile/encuentro-1.jpeg', title: 'Conformación de comité Escritores de Chile: reunión comunitaria' },
+  { id: 'comite-2', image: '/images/comunidad/comite-escritores-chile/encuentro-2.jpeg', title: 'Conformación de comité Escritores de Chile: participantes' },
+  { id: 'comite-3', image: '/images/comunidad/comite-escritores-chile/encuentro-3.jpeg', title: 'Conformación de comité Escritores de Chile: conversación' },
+  { id: 'comite-4', image: '/images/comunidad/comite-escritores-chile/encuentro-4.jpeg', title: 'Conformación de comité Escritores de Chile: encuentro' },
+];
+
 export const CommunitySection: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState(0);
   const [escritoresOpen, setEscritoresOpen] = useState(false);
   const [escritoresCurrent, setEscritoresCurrent] = useState(0);
+  const [comiteOpen, setComiteOpen] = useState(false);
+  const [comiteCurrent, setComiteCurrent] = useState(0);
   const [playerVisible, setPlayerVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -63,6 +72,15 @@ export const CommunitySection: React.FC = () => {
             <p className="mt-2 text-base leading-relaxed text-zinc-600">Estos espacios de conversación y cercanía nos permiten fortalecer los vínculos y seguir avanzando juntos.</p>
           </div>
         </div>
+
+        <article aria-labelledby="comite-title" className="mb-10 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 sm:p-8">
+          <p className="text-sm font-bold uppercase tracking-wider text-kotai-800">Vinculación con juntas de vecinos</p>
+          <h3 id="comite-title" className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">Conformación de comité Escritores de Chile PDA 1 Los Ángeles</h3>
+          <p className="mt-3 mb-6 text-base sm:text-lg leading-relaxed text-zinc-600">Imágenes del encuentro junto a la comunidad.</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {comitePictures.map((photo, index) => photoButton(photo, index, i => { setComiteCurrent(i); setComiteOpen(true); }))}
+          </div>
+        </article>
 
         <article aria-labelledby="escritores-title" className="mb-14 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 sm:p-8">
           <div className="max-w-3xl mb-6">
@@ -110,6 +128,7 @@ export const CommunitySection: React.FC = () => {
       </div>
       <ImageLightboxModal isOpen={open} onClose={() => setOpen(false)} items={pictures} currentIndex={current} onNavigate={setCurrent} />
       <ImageLightboxModal isOpen={escritoresOpen} onClose={() => setEscritoresOpen(false)} items={escritoresPictures} currentIndex={escritoresCurrent} onNavigate={setEscritoresCurrent} />
+      <ImageLightboxModal isOpen={comiteOpen} onClose={() => setComiteOpen(false)} items={comitePictures} currentIndex={comiteCurrent} onNavigate={setComiteCurrent} />
     </section>
   );
 };

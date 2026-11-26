@@ -51,7 +51,7 @@ La edición sigue las entradas vocales de la canción: pregunta alrededor de 0:1
 
 La escena de comunas y el cierre añaden **«Y además toda la región del Biobío y Ñuble»**, con eñe. La entrega comprimida conserva 1920 × 1080 y 30 fps, con H.264 CRF 26, máximo de 1200 kbit/s y audio AAC de 96 kbit/s. `compresion.json` registra el tamaño real y la reducción frente al máster; `verify.py` acepta la ruta del MP4 que se quiera comprobar.
 
-La entrega verificada pesa **13,09 MB**, frente a **64,65 MB** del máster: una reducción del **79,8 %**. La verificación completa confirma 3564 fotogramas, audio AAC sin saturación y ausencia de pantallas negras sostenidas.
+Los tamaños del máster y la entrega verificada se registran en `renders/compresion.json`. La verificación completa confirma 3564 fotogramas, audio AAC sin saturación y ausencia de pantallas negras sostenidas.
 
 ## Verificación
 

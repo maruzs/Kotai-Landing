@@ -50,7 +50,7 @@ export const EvidenciaTeaser: React.FC = () => {
               Evidencia en Terreno
             </h2>
             <p className="text-base sm:text-lg text-zinc-600 leading-relaxed">
-              Comprueba con tus propios ojos las casas reales intervenidas por Kotai en Ñuble y Biobío. Separamos toda la evidencia fotográfica y casos de antes y después en una galería detallada.
+              Comprueba con tus propios ojos las casas reales intervenidas por Kotai. Separamos toda la evidencia fotográfica y casos de antes y después en una galería detallada.
             </p>
           </div>
 

@@ -12,7 +12,7 @@ import {
 } from "remotion";
 import "./style.css";
 
-const REGIONAL_COVERAGE = "Y además toda la región del Biobío y Ñuble";
+const REGIONAL_COVERAGE = "Desde el Maule hasta Osorno";
 
 const C = {
   red: "#8b0b1d",

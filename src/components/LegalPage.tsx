@@ -150,7 +150,7 @@ export const LegalPage: React.FC = () => {
                   Términos y Condiciones de Postulación a Subsidios MINVU
                 </h2>
                 <p className="text-xs text-zinc-500 mt-1">
-                  Última actualización: Octubre 2026 · Válido para Región de Ñuble y Región del Biobío.
+                  Última actualización: Noviembre 2026 · Cobertura desde el Maule hasta Osorno.
                 </p>
               </div>
 
@@ -264,7 +264,7 @@ export const LegalPage: React.FC = () => {
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-zinc-600">
                   <li><strong>Datos de Identificación y Contacto:</strong> Nombre y apellidos, número de teléfono/WhatsApp y correo electrónico.</li>
-                  <li><strong>Datos de Localización del Inmueble:</strong> Dirección de la vivienda y comuna de residencia (Región de Ñuble o Biobío).</li>
+                  <li><strong>Datos de Localización del Inmueble:</strong> Dirección de la vivienda y comuna de residencia (desde el Maule hasta Osorno).</li>
                   <li><strong>Datos Sociohabitacionales:</strong> Tramo porcentual del Registro Social de Hogares (RSH) y tipo de solución requerida (Aislamiento Térmico, Colector Solar, etc.).</li>
                 </ul>
               </section>
@@ -285,7 +285,7 @@ export const LegalPage: React.FC = () => {
                   </div>
                   <div className="flex items-start gap-2.5">
                     <div className="w-5 h-5 rounded-full bg-kotai-100 text-kotai-900 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</div>
-                    <span>Confeccionar y tramitar la carpeta del expediente técnico y social ante el SERVIU Región de Ñuble o SERVIU Región del Biobío.</span>
+                    <span>Confeccionar y tramitar la carpeta del expediente técnico y social ante el SERVIU correspondiente a la región.</span>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <div className="w-5 h-5 rounded-full bg-kotai-100 text-kotai-900 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</div>
@@ -300,7 +300,7 @@ export const LegalPage: React.FC = () => {
                   Sus datos personales <strong>NO serán comercializados, cedidos ni transferidos a empresas de publicidad ni a bases de datos de terceros</strong>. Los únicos destinatarios de su información son los organismos públicos encargados por ley de la asignación y fiscalización del subsidio:
                 </p>
                 <ul className="list-disc pl-5 space-y-1 text-sm sm:text-base text-zinc-600">
-                  <li>Servicio de Vivienda y Urbanización (SERVIU Región de Ñuble y Biobío).</li>
+                  <li>Servicio de Vivienda y Urbanización (SERVIU correspondiente a la región).</li>
                   <li>Ministerio de Vivienda y Urbanismo (MINVU).</li>
                   <li>Dirección de Obras Municipales (DOM) correspondiente a la comuna del proyecto.</li>
                 </ul>
