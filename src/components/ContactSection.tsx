@@ -101,12 +101,12 @@ export const ContactSection: React.FC = () => {
                   <div className="w-12 h-12 rounded-2xl bg-kotai-50 border border-kotai-100 flex items-center justify-center shrink-0 text-kotai-800">
                     <Mail className="w-6 h-6" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-xs font-bold text-zinc-500 uppercase tracking-wider">
                       Correo Electrónico Oficial
                     </div>
                     <div className="flex flex-col gap-1 mt-1">
-                      <a href={`mailto:${COMPANY_INFO.email}`} className="text-base font-bold text-zinc-900 hover:text-kotai-800 transition-colors">
+                      <a href={`mailto:${COMPANY_INFO.email}`} className="break-all text-base font-bold text-zinc-900 hover:text-kotai-800 transition-colors">
                         {COMPANY_INFO.email}
                       </a>
                     </div>
@@ -126,7 +126,7 @@ export const ContactSection: React.FC = () => {
                       {COMPANY_INFO.address}
                     </span>
                     <p className="text-xs sm:text-sm font-semibold text-kotai-800 mt-1">
-                      Cobertura desde el Maule hasta Osorno
+                      Cobertura desde Talca hasta Osorno
                     </p>
                     <p className="text-xs text-zinc-500 mt-0.5">Visitas a terreno y atención presencial a dirigentes y comités</p>
                   </div>
@@ -284,7 +284,7 @@ export const ContactSection: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label htmlFor="comuna" className="block text-sm font-bold uppercase tracking-wider text-zinc-700 mb-1.5">
-                        Comuna o Localidad (del Maule a Osorno)
+                        Comuna o Localidad (de Talca a Osorno)
                       </label>
                       <input
                         id="comuna"

@@ -71,7 +71,7 @@ export const SimplicityBanner: React.FC = () => {
           <div className="space-y-2 text-center md:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-kotai-900/80 text-kotai-300 text-xs font-bold uppercase tracking-wider border border-kotai-700/50">
               <ShieldCheck className="w-3.5 h-3.5 text-kotai-400" />
-              <span>Asesoría 100% Gratuita · Desde el Maule hasta Osorno</span>
+              <span>Asesoría 100% Gratuita · Desde Talca hasta Osorno</span>
             </div>
             <h4 className="text-xl sm:text-2xl font-bold">
               ¿No sabes si cumples con tu Registro Social de Hogares?

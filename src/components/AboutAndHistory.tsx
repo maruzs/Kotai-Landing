@@ -59,7 +59,7 @@ export const AboutAndHistory: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent flex items-end p-6">
                 <div className="text-white space-y-1">
                   <div className="text-xs font-bold uppercase tracking-wider text-kotai-300">
-                    Compromiso en Terreno · Del Maule a Osorno
+                    Compromiso en Terreno · De Talca a Osorno
                   </div>
                   <div className="text-base sm:text-lg font-bold">
                     Mejoramiento térmico para el bienestar de las familias

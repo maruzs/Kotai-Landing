@@ -58,7 +58,7 @@ export const COMPANY_INFO = {
   representative: 'Claudio García Pereira',
   address: 'José Joaquín Prieto N° 269, Comuna de Chillán, Región de Ñuble',
   commune: 'Chillán',
-  regions: 'Desde el Maule hasta Osorno',
+  regions: 'Desde Talca hasta Osorno',
   phone: '+56 9 5050 1231',
   phoneClean: '56950501231',
   email: 'contacto@constructorakotai.cl',
@@ -75,7 +75,7 @@ export const HERO_CAROUSEL_SLIDES = [
     id: 'hero-1',
     tag: 'Norma D.S. N° 27 de 2016 · SERVIU MINVU',
     title: 'Acondicionamiento Térmico y Aislamiento de Hogares',
-    description: 'Postula con Kotai al subsidio de eficiencia energética D.S. 27 desde el Maule hasta Osorno. Asesoría 100% gratuita para el beneficiario.',
+    description: 'Postula con Kotai al subsidio de eficiencia energética D.S. 27 desde Talca hasta Osorno. Asesoría 100% gratuita para el beneficiario.',
     image: '/images/siding_Casa.jpg',
     stat: 'Asesoría $0',
     statLabel: 'El beneficiario no paga nada por postular ni gestionar',
@@ -95,7 +95,7 @@ export const HERO_CAROUSEL_SLIDES = [
     title: 'Ahorro Real en Calefacción y Gas para tu Familia',
     description: 'Aislación continua en muros (EIFS y siding), cambio de puertas herméticas, ventilación pasiva y colectores solares autorizados SEC.',
     image: '/images/PuertaYPanel3.jpg',
-    stat: 'Maule a Osorno',
+    stat: 'Talca a Osorno',
     statLabel: 'Sede en Chillán y cobertura regional',
   }
 ];
@@ -560,7 +560,7 @@ export const SIMPLE_STEPS = [
   {
     number: '01',
     title: 'Revisamos tu Registro Social (RSH)',
-    desc: 'Verificamos que tu hogar cuente con RSH vigente hasta el 70% desde el Maule hasta Osorno. Te ayudamos a consultar tu cartola en registrosocial.gob.cl.',
+    desc: 'Verificamos que tu hogar cuente con RSH vigente hasta el 70% desde Talca hasta Osorno. Te ayudamos a consultar tu cartola en registrosocial.gob.cl.',
   },
   {
     number: '02',

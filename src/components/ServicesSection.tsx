@@ -68,7 +68,7 @@ export const ServicesSection: React.FC = () => {
             Decreto Supremo N° 27 de 2016 (DS27) · Eficiencia Energética e Hídrica (PDA)
           </p>
           <p className="mt-4 text-base sm:text-lg text-zinc-600 leading-relaxed font-normal">
-            Kotai ejecuta obras bajo la reglamentación oficial del Estado <strong>desde el Maule hasta Osorno</strong>, mejorando la envolvente de las viviendas para reducir el frío, la condensación y las fugas térmicas.
+            Kotai ejecuta obras bajo la reglamentación oficial del Estado <strong>desde Talca hasta Osorno</strong>, mejorando la envolvente de las viviendas para reducir el frío, la condensación y las fugas térmicas.
           </p>
         </div>
 

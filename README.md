@@ -17,11 +17,11 @@ La compilación se genera en `dist/`.
 
 La nueva pieza promocional y su proyecto editable están en [`videos/kotai-mejorando-juntos/`](videos/kotai-mejorando-juntos/README.md). Utiliza la canción y el material de `Images/newContent/`, junto con fotografías reales de las obras de Kotai. Exporta un MP4 horizontal Full HD de 1:58,8 con animaciones, transiciones, antes/después y contacto. Los comandos de reconstrucción y verificación están en el README del video.
 
-La entrega liviana, con cobertura desde el Maule hasta Osorno, se conserva en `videos/kotai-mejorando-juntos/renders/Kotai-Mejorando-juntos-1080p-liviano.mp4`. El máster de alta calidad se genera localmente y se excluye de Git.
+La entrega liviana, con cobertura desde Talca hasta Osorno, se conserva en `videos/kotai-mejorando-juntos/renders/Kotai-Mejorando-juntos-1080p-liviano.mp4`. El máster de alta calidad se genera localmente y se excluye de Git.
 
 La landing presenta este video inmediatamente después de la portada, antes de los pasos para postular. La portada incluye el acceso «Ver video: Mejorando juntos», con desplazamiento suave a `/#video-explicativo`. El reproductor muestra una imagen de portada y descarga el MP4 únicamente cuando el visitante lo reproduce (`preload="none"`), conserva la imagen completa en 16:9 y ofrece controles nativos, pantalla completa, reproducción inline en móvil y descarga. Incluye estados de carga y error con reintento, una alternativa de lectura y enlaces a orientación y WhatsApp.
 
-Los archivos públicos son `public/videos/kotai-mejorando-juntos.mp4` (13,08 MB) y `public/videos/posters/kotai-mejorando-juntos.jpg`. Si se vuelve a generar la entrega, copiar el MP4 liviano y su portada a estas rutas antes de compilar. El video informativo anterior permanece como archivo, pero el reproductor de la landing presenta «Mejorando juntos».
+Los archivos públicos son `public/videos/kotai-mejorando-juntos.mp4` (13,07 MB) y `public/videos/posters/kotai-mejorando-juntos.jpg`. Si se vuelve a generar la entrega, copiar el MP4 liviano y su portada a estas rutas antes de compilar. El video informativo anterior permanece como archivo, pero el reproductor de la landing presenta «Mejorando juntos».
 
 Los accesos flotantes de redes sociales se ocultan mientras el reproductor está a la vista para evitar superposiciones. QA de esta integración: reproducción real mediante teclado en 1440 y 390 px, pausa y búsqueda, ausencia de descarga previa al clic, desplazamiento hasta contacto y simulación de fallo de red con reintento exitoso. Los resultados y capturas locales están en `videos/kotai-mejorando-juntos/review/landing-video/`.
 
@@ -70,4 +70,6 @@ Prueba de regresión: `node scripts/test-visits.mjs`. Esta prueba ejecuta el Wor
 
 La decisión actual se documenta en `MEJORAS_INTERFAZ.md`. Las capturas y resultados de esta corrección están en `revision-interfaz-2026-10-07/` con nombres `portada-restaurada-*` y `pruebas-anchors.json`. Los archivos anteriores de esa carpeta corresponden al rediseño descartado.
 
-La sección de comunidad incluye cuatro fotografías de la conformación del comité Escritores de Chile PDA 1 Los Ángeles, entregadas en `Images/newContent5/`, con visor independiente. La cobertura actual se comunica desde el Maule hasta Osorno.
+La sección de comunidad incluye cuatro fotografías de la conformación del comité Escritores de Chile PDA 1 Los Ángeles, entregadas en `Images/newContent5/`, con visor independiente. La cobertura actual se comunica desde Talca hasta Osorno.
+
+La portada destaca de forma permanente la cobertura de atención desde Talca hasta Osorno, incluso al cambiar de imagen en el carrusel.

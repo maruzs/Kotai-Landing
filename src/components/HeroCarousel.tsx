@@ -1,7 +1,7 @@
 import { navigate } from '../utils/navigation';
 import React, { useState } from 'react';
 import { HERO_CAROUSEL_SLIDES } from '../data/mockData';
-import { ChevronLeft, ChevronRight, ShieldCheck, CheckCircle2, ArrowRight, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ShieldCheck, CheckCircle2, ArrowRight, Play, MapPin } from 'lucide-react';
 
 export const HeroCarousel: React.FC = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -58,6 +58,14 @@ export const HeroCarousel: React.FC = () => {
 
           {/* Left Text & Call to Action (8 cols) */}
           <div className="lg:col-span-8 space-y-6">
+
+            <div className="inline-flex max-w-full items-start gap-3 rounded-2xl border border-white/30 bg-kotai-800 px-5 py-4 shadow-crimson sm:px-6" aria-label="Cobertura de atención">
+              <MapPin className="mt-1 h-7 w-7 shrink-0 text-white sm:h-8 sm:w-8" aria-hidden="true" />
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-white/90 sm:text-sm">Cobertura de atención</p>
+                <p className="mt-1 text-2xl font-black leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">Desde Talca hasta Osorno</p>
+              </div>
+            </div>
 
             {/* Tag Badge */}
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-kotai-800/90 border border-kotai-500/40 text-white text-xs sm:text-sm font-bold uppercase tracking-wider backdrop-blur-sm shadow-sm">

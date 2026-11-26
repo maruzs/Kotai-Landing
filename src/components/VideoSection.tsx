@@ -3,7 +3,7 @@ import { ArrowRight, LoaderCircle, MessageSquare, Play, RotateCcw } from 'lucide
 import { COMPANY_INFO } from '../data/mockData';
 import { navigate } from '../utils/navigation';
 
-const VIDEO_SRC = '/videos/kotai-mejorando-juntos.mp4?v=20261126';
+const VIDEO_SRC = '/videos/kotai-mejorando-juntos.mp4?v=20261126-talca';
 
 export const VideoSection: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -42,7 +42,7 @@ export const VideoSection: React.FC = () => {
           <h2 id="video-kotai-title" className="text-3xl md:text-5xl font-extrabold tracking-tight text-zinc-950">Mejorando juntos</h2>
           <p id="video-kotai-description" className="mt-4 text-base md:text-lg text-zinc-600 leading-relaxed">
             Nuestro equipo, nuestras obras y una misma motivación: el bienestar de tu hogar.
-            Descubre cómo te acompañamos desde el Maule hasta Osorno.
+            Descubre cómo te acompañamos desde Talca hasta Osorno.
           </p>
         </div>
         <div className="relative aspect-video overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-950 shadow-soft">
@@ -101,7 +101,7 @@ export const VideoSection: React.FC = () => {
           <p className="mt-2 leading-relaxed max-w-4xl">
             Constructora Kotai te acompaña paso a paso para mejorar tu hogar, con orientación gratuita sobre mejoramiento térmico,
             instalaciones eléctricas y colectores solares. Nuestro equipo trabaja junto a las familias y sus comunidades en
-            el territorio desde el Maule hasta Osorno.
+            el territorio desde Talca hasta Osorno.
             Llámanos o escríbenos al {COMPANY_INFO.phone} para comenzar.
           </p>
         </details>

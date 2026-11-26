@@ -49,7 +49,7 @@ Burdeos `#8b0b1d`, blanco cálido `#fafaf9` y grafito `#18181b`; tipografía Plu
 
 La edición sigue las entradas vocales de la canción: pregunta alrededor de 0:18, estribillo en 0:32,8, servicios en 0:48, orientación en 1:04,6 y comunas en 1:16,4. El texto promocional se basa en el material entregado y los datos de `src/data/mockData.ts`: **+56 9 5050 1231** y **constructorakotai.cl**.
 
-La escena de comunas y el cierre añaden **«Y además toda la región del Biobío y Ñuble»**, con eñe. La entrega comprimida conserva 1920 × 1080 y 30 fps, con H.264 CRF 26, máximo de 1200 kbit/s y audio AAC de 96 kbit/s. `compresion.json` registra el tamaño real y la reducción frente al máster; `verify.py` acepta la ruta del MP4 que se quiera comprobar.
+La escena de comunas y el cierre añaden **«Desde Talca hasta Osorno»**. La entrega comprimida conserva 1920 × 1080 y 30 fps, con H.264 CRF 26, máximo de 1200 kbit/s y audio AAC de 96 kbit/s. `compresion.json` registra el tamaño real y la reducción frente al máster; `verify.py` acepta la ruta del MP4 que se quiera comprobar.
 
 Los tamaños del máster y la entrega verificada se registran en `renders/compresion.json`. La verificación completa confirma 3564 fotogramas, audio AAC sin saturación y ausencia de pantallas negras sostenidas.
 

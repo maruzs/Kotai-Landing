@@ -150,7 +150,7 @@ export const LegalPage: React.FC = () => {
                   Términos y Condiciones de Postulación a Subsidios MINVU
                 </h2>
                 <p className="text-xs text-zinc-500 mt-1">
-                  Última actualización: Noviembre 2026 · Cobertura desde el Maule hasta Osorno.
+                  Última actualización: Noviembre 2026 · Cobertura desde Talca hasta Osorno.
                 </p>
               </div>
 
@@ -264,7 +264,7 @@ export const LegalPage: React.FC = () => {
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-zinc-600">
                   <li><strong>Datos de Identificación y Contacto:</strong> Nombre y apellidos, número de teléfono/WhatsApp y correo electrónico.</li>
-                  <li><strong>Datos de Localización del Inmueble:</strong> Dirección de la vivienda y comuna de residencia (desde el Maule hasta Osorno).</li>
+                  <li><strong>Datos de Localización del Inmueble:</strong> Dirección de la vivienda y comuna de residencia (desde Talca hasta Osorno).</li>
                   <li><strong>Datos Sociohabitacionales:</strong> Tramo porcentual del Registro Social de Hogares (RSH) y tipo de solución requerida (Aislamiento Térmico, Colector Solar, etc.).</li>
                 </ul>
               </section>
