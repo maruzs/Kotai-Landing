@@ -1,9 +1,11 @@
-import React from 'react';
-import { Camera, ArrowRight, ShieldCheck } from 'lucide-react';
+import React, { useState } from 'react';
+import { Camera, ArrowRight, ShieldCheck, Maximize2 } from 'lucide-react';
 import { navigate } from '../utils/navigation';
 import { NEW_WORKS } from '../data/newWorks';
+import { ImageLightboxModal } from './ImageLightboxModal';
 
 export const EvidenciaTeaser: React.FC = () => {
+  const [familyOpen, setFamilyOpen] = useState(false);
   const previews = [
     ...NEW_WORKS.map(work => ({
       title: work.title,
@@ -63,6 +65,18 @@ export const EvidenciaTeaser: React.FC = () => {
           </button>
         </div>
 
+        <article className="mb-12 overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50 md:grid md:grid-cols-2">
+          <button type="button" onClick={() => setFamilyOpen(true)} aria-label="Ampliar fotografía: Trabajo terminado, familia feliz" className="group relative min-h-72 bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-kotai-800">
+            <img src="/images/familia-feliz.jpeg" alt="Familia junto a un integrante de Kotai en su hogar" loading="lazy" className="h-full max-h-[500px] w-full object-contain" />
+            <span className="absolute bottom-3 right-3 rounded-full bg-zinc-950/80 p-3 text-white"><Maximize2 size={20} aria-hidden="true" /></span>
+          </button>
+          <div className="flex flex-col justify-center p-6 sm:p-10">
+            <p className="text-sm font-bold uppercase tracking-wider text-kotai-800">Mejorando juntos</p>
+            <h3 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950">Trabajo terminado, familia feliz</h3>
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-600">Un momento para compartir junto a una familia después del trabajo realizado.</p>
+          </div>
+        </article>
+
         {/* 3 Previews Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-12">
           {previews.map((item, idx) => (
@@ -120,6 +134,7 @@ export const EvidenciaTeaser: React.FC = () => {
         </div>
 
       </div>
+      <ImageLightboxModal isOpen={familyOpen} onClose={() => setFamilyOpen(false)} items={[{ image: '/images/familia-feliz.jpeg', title: 'Trabajo terminado, familia feliz' }]} currentIndex={0} onNavigate={() => {}} />
     </section>
   );
 };

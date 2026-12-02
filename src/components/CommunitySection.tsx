@@ -26,6 +26,19 @@ const comitePictures: LightboxItem[] = [
   { id: 'comite-4', image: '/images/comunidad/comite-escritores-chile/encuentro-4.jpeg', title: 'Conformación de comité Escritores de Chile: encuentro' },
 ];
 
+const communityActivities = [
+  { id: 'san-carlos', title: 'Compartir en Junta de Vecinos en la localidad de San Carlos, Ñuble', count: 5 },
+  { id: 'paillihue', title: 'Reunión informativa con vecinos de la Junta de Vecinos de Paillihue, Los Ángeles', count: 6 },
+  { id: 'nuevo-amanecer', title: 'Organizando actividades recreativas para los vecinos de la Junta de Vecinos Nuevo Amanecer de Chillán Viejo', count: 6 },
+].map(activity => ({
+  ...activity,
+  photos: Array.from({ length: activity.count }, (_, index): LightboxItem => ({
+    id: `${activity.id}-${index + 1}`,
+    image: `/images/comunidad/${activity.id}/foto-${index + 1}.jpeg`,
+    title: `${activity.title} — fotografía ${index + 1}`,
+  })),
+}));
+
 export const CommunitySection: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState(0);
@@ -33,6 +46,8 @@ export const CommunitySection: React.FC = () => {
   const [escritoresCurrent, setEscritoresCurrent] = useState(0);
   const [comiteOpen, setComiteOpen] = useState(false);
   const [comiteCurrent, setComiteCurrent] = useState(0);
+  const [activityIndex, setActivityIndex] = useState<number | null>(null);
+  const [activityPhoto, setActivityPhoto] = useState(0);
   const [playerVisible, setPlayerVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -72,6 +87,28 @@ export const CommunitySection: React.FC = () => {
             <p className="mt-2 text-base leading-relaxed text-zinc-600">Estos espacios de conversación y cercanía nos permiten fortalecer los vínculos y seguir avanzando juntos.</p>
           </div>
         </div>
+
+        {communityActivities.map((activity, groupIndex) => (
+          <article key={activity.id} aria-labelledby={`${activity.id}-title`} className="mb-10 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 sm:p-8">
+            <p className="text-sm font-bold uppercase tracking-wider text-kotai-800">Vinculación con juntas de vecinos</p>
+            <h3 id={`${activity.id}-title`} className="mt-2 mb-6 text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">{activity.title}</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {activity.photos.slice(0, 3).map((photo, index) => photoButton(photo, index, i => { setActivityPhoto(i); setActivityIndex(groupIndex); }))}
+            </div>
+            <details className="mt-5 rounded-xl border border-zinc-200 bg-white p-4 sm:p-5">
+              <summary className="min-h-11 cursor-pointer flex items-center gap-2 text-base font-bold text-kotai-800"><Camera size={20} aria-hidden="true" /> Ver más momentos{activity.id === 'san-carlos' ? ' y video' : ''} <ChevronDown size={20} className="ml-auto" aria-hidden="true" /></summary>
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {activity.photos.slice(3).map((photo, index) => photoButton(photo, index + 3, i => { setActivityPhoto(i); setActivityIndex(groupIndex); }))}
+              </div>
+              {activity.id === 'san-carlos' && <div className="mt-6 max-w-sm">
+                <h4 className="mb-3 text-base font-bold text-zinc-900">Video del encuentro en San Carlos</h4>
+                <video controls playsInline preload="none" poster="/images/comunidad/san-carlos/video.jpg" className="w-full max-h-[520px] rounded-xl bg-zinc-950 object-contain" aria-label="Video del encuentro con la Junta de Vecinos en San Carlos">
+                  <source src="/videos/encuentro-san-carlos.mp4" type="video/mp4" /> Tu navegador no puede reproducir este video.
+                </video>
+              </div>}
+            </details>
+          </article>
+        ))}
 
         <article aria-labelledby="comite-title" className="mb-10 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 sm:p-8">
           <p className="text-sm font-bold uppercase tracking-wider text-kotai-800">Vinculación con juntas de vecinos</p>
@@ -129,6 +166,7 @@ export const CommunitySection: React.FC = () => {
       <ImageLightboxModal isOpen={open} onClose={() => setOpen(false)} items={pictures} currentIndex={current} onNavigate={setCurrent} />
       <ImageLightboxModal isOpen={escritoresOpen} onClose={() => setEscritoresOpen(false)} items={escritoresPictures} currentIndex={escritoresCurrent} onNavigate={setEscritoresCurrent} />
       <ImageLightboxModal isOpen={comiteOpen} onClose={() => setComiteOpen(false)} items={comitePictures} currentIndex={comiteCurrent} onNavigate={setComiteCurrent} />
+      <ImageLightboxModal isOpen={activityIndex !== null} onClose={() => setActivityIndex(null)} items={activityIndex === null ? [] : communityActivities[activityIndex].photos} currentIndex={activityPhoto} onNavigate={setActivityPhoto} />
     </section>
   );
 };

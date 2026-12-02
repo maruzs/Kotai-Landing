@@ -73,3 +73,5 @@ La decisión actual se documenta en `MEJORAS_INTERFAZ.md`. Las capturas y result
 La sección de comunidad incluye cuatro fotografías de la conformación del comité Escritores de Chile PDA 1 Los Ángeles, entregadas en `Images/newContent5/`, con visor independiente. La cobertura actual se comunica desde Talca hasta Osorno.
 
 La portada destaca de forma permanente la cobertura de atención desde Talca hasta Osorno, incluso al cambiar de imagen en el carrusel.
+
+Vinculación con el medio incluye las actividades entregadas en `Images/newContent6/`, `newContent7/` y `newContent8/`: San Carlos (cinco fotos y un video), Paillihue (seis fotos) y Nuevo Amanecer de Chillán Viejo (seis fotos). Cada actividad tiene galería ampliable; el video conserva sus controles y no se precarga. La fotografía `familia_feliz.jpeg` se destaca en Evidencia en Terreno como Trabajo terminado, familia feliz.
